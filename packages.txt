@@ -1,4 +1,2 @@
 tshark
-wireshark
-tshark-common
 libcap2-bin
