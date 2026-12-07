@@ -2,7 +2,7 @@
 
 > **AI-Powered Email & TLS Traffic Forensic Analysis Framework**
 
-> 🚀 **Live Demo:** [Launch SecureMailScope Live App](https://your-live-demo-link.streamlit.app) *(Placeholder — replace with your deployed URL)*
+> 🚀 **Live Demo:** [Launch SecureMailScope Live App](https://securemailscope.streamlit.app/)
 
 SecureMailScope is an open-source network forensics and anomaly detection tool designed to analyze email protocol traffic (`SMTP`, `IMAP`, `POP3`) and inspect encrypted `TLS/SSL` handshakes. By combining low-level packet parsing with machine learning models, it helps security analysts detect suspicious encrypted communication patterns, untrusted certificate authorities, and legacy protocol usage.
 
