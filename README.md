@@ -10,9 +10,9 @@ SecureMailScope is an open-source passive network forensics and anomaly detectio
 
 ## 🎯 Chosen Vertical
 
-**Open Innovation — AI-Assisted Cybersecurity & Network Forensics**
+**Societal Benefit (`[Sample] Societal Benefit`) — AI-Assisted Cybersecurity & Network Forensics**
 
-SecureMailScope addresses transport-layer security blind spots in organizational email infrastructure by combining passive PCAP stream dissection, deterministic cryptographic posture scoring, unsupervised machine learning anomaly detection, and context-aware AI remediation guidance.
+SecureMailScope solves for societal and organizational benefit by acting as a universal bridge between human intent and complex network telemetry—protecting hospitals, educational institutions, NGOs, and everyday users from email credential theft and interception. It converts raw, unstructured `.pcap` packet captures into structured, verified defensive actions through passive stream dissection, deterministic cryptographic scoring, unsupervised Isolation Forest ML, and context-aware AI remediation guidance.
 
 ---
 
