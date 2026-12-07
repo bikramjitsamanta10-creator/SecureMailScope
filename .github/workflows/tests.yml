@@ -31,4 +31,9 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run pytest test suite
-        run: sudo $(which pytest) -v tests/test_securemailscope.py
+        run: |
+              cp -r . /tmp/securemailscope
+              chmod -R 777 /tmp/securemailscope
+              cd /tmp/securemailscope
+              pytest -v tests/test_securemailscope.py
+
