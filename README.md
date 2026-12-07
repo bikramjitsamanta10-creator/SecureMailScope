@@ -2,7 +2,7 @@
 
 > **AI-Powered Email & TLS Traffic Forensic Analysis Framework**
 
-> 🚀 **Live Demo:** [Launch SecureMailScope on Streamlit Cloud](https://streamlit.app) *(Replace with your deployed app URL)*
+> 🚀 **Live Demo:** [Launch SecureMailScope on Streamlit Cloud](https://securemailscope.streamlit.app/)
 
 SecureMailScope is an open-source passive network forensics and anomaly detection framework built to audit email protocol traffic (`SMTP`, `IMAP`, `POP3`) and encrypted `TLS/SSL` handshakes without active probing or decrypting private payloads.
 
