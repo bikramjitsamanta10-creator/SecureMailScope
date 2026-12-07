@@ -67,3 +67,23 @@ SecureMailScope/
 ├── requirements.txt      # Project dependencies
 └── README.md             # Framework documentation
 ```
+## 🎯 Chosen Vertical
+**Open Innovation — Cybersecurity & AI-Assisted Network Forensics**  
+*(Designed for Security Operations Center (SOC) analysts and network administrators auditing encrypted email infrastructure.)*
+
+## 🧠 Approach and Logic
+SecureMailScope uses a **hybrid forensic pipeline** that combines deterministic cryptographic protocol auditing with unsupervised machine learning:
+1. **Passive Packet Dissection (`pcap_engine.py`):** Reconstructs TCP streams from `.pcap` / `.pcapng` files without active network probing, extracting email protocol commands (`SMTP`, `IMAP`, `POP3`) and TLS handshake metadata.
+2. **Cryptographic & Certificate Scoring (`cert_analyzer.py` & `ai_engine.py`):** Evaluates negotiated TLS versions (flagging legacy TLS 1.0/1.1), weak cipher suites (`RC4`, `3DES`, `NULL`), missing `STARTTLS` upgrades, and X.509 certificate validity/key lengths to compute a `0–100` session security score.
+3. **Unsupervised Anomaly Detection (`ai_engine.py`):** Uses Scikit-learn's **Isolation Forest** (`contamination=0.1`) on extracted numerical session features to flag statistical outliers in packet sizes and handshake behavior without requiring pre-labeled attack datasets.
+
+## ⚙️ How the Solution Works
+1. **Input:** The user uploads a `.pcap` / `.pcapng` capture or clicks **Load Sample Capture (`real_tls_mail.pcap`)** for instant testing.
+2. **Processing:** The backend parses raw packets into structured session objects, audits certificate chains, and runs cryptographic scoring alongside Isolation Forest outlier prediction.
+3. **Output & Reporting:** The Streamlit dashboard displays per-stream security scores, protocol/TLS metadata, and allows one-click export of structured **JSON** and **PDF** forensic audit reports.
+
+## 📌 Assumptions Made
+* **Offline Capture Scope:** Input `.pcap` / `.pcapng` files are assumed to be valid, uncorrupted packet captures containing standard TCP/IP email or TLS handshake traffic.
+* **Passive Analysis Only:** The system assumes purely passive, offline analysis and does not decrypt encrypted TLS application payloads without session keys; instead, it audits handshake metadata, certificate chains, and traffic patterns.
+* **Anomaly Baseline:** The Isolation Forest model assumes an expected outlier contamination rate of `10%` (`contamination=0.1`) across multi-stream captures.
+
