@@ -4,6 +4,8 @@ from datetime import datetime
 
 def inspect_certificate(cert_bytes):
     try:
+        if isinstance(cert_bytes, str):
+            cert_bytes = bytes.fromhex(cert_bytes.replace(":", "").strip())
         cert = x509.load_der_x509_certificate(cert_bytes, default_backend())
         now = datetime.utcnow()
 
