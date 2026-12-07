@@ -2,6 +2,7 @@ import os
 import sys
 import io
 import json
+import tempfile
 
 # Force local directory path resolution
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -99,19 +100,55 @@ def generate_pdf_report(report_data):
     return buffer.getvalue()
 
 
+def _activate_sample_pcap():
+    st.session_state["active_pcap_source"] = "sample"
+
+
+def _activate_uploaded_pcap():
+    st.session_state["active_pcap_source"] = "upload"
+
+
 # Streamlit Interface Configuration
 st.set_page_config(page_title="SecureMailScope", layout="wide")
 st.title("SecureMailScope: Passive Email Traffic Forensic Framework")
 
-uploaded_pcap = st.file_uploader("Upload Network Capture (.pcap / .pcapng)", type=["pcap", "pcapng"])
+sample_pcap_path = os.path.join(PROJECT_ROOT, "real_tls_mail.pcap")
 
-if uploaded_pcap:
-    temp_pcap_path = os.path.join(PROJECT_ROOT, "temp_capture.pcap")
-    with open(temp_pcap_path, "wb") as f:
-        f.write(uploaded_pcap.getbuffer())
+st.button(
+    "Load Sample Capture (real_tls_mail.pcap)",
+    type="primary",
+    on_click=_activate_sample_pcap,
+)
 
-    st.info("Parsing TCP streams and reconstructing TLS handshakes passively...")
-    sessions = pcap_engine.analyze_pcap(temp_pcap_path)
+uploaded_pcap = st.file_uploader(
+    "Upload Network Capture (.pcap / .pcapng)",
+    type=["pcap", "pcapng"],
+    on_change=_activate_uploaded_pcap,
+)
+
+active_source = st.session_state.get("active_pcap_source")
+pcap_to_analyze = None
+temp_pcap_path = None
+
+if active_source == "sample":
+    if os.path.exists(sample_pcap_path):
+        pcap_to_analyze = sample_pcap_path
+    else:
+        st.error("Sample capture file `real_tls_mail.pcap` could not be found.")
+elif uploaded_pcap is not None and active_source in (None, "upload"):
+    suffix = os.path.splitext(uploaded_pcap.name)[1] or ".pcap"
+    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp_file:
+        tmp_file.write(uploaded_pcap.getbuffer())
+        temp_pcap_path = tmp_file.name
+    pcap_to_analyze = temp_pcap_path
+
+if pcap_to_analyze:
+    try:
+        st.info("Parsing TCP streams and reconstructing TLS handshakes passively...")
+        sessions = pcap_engine.analyze_pcap(pcap_to_analyze)
+    finally:
+        if temp_pcap_path and os.path.exists(temp_pcap_path):
+            os.remove(temp_pcap_path)
 
     st.subheader(f"Captured Session Findings ({len(sessions)} Streams Detected)")
 
